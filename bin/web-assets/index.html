@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikepacking Route Planner</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚴 Bikepacking Route Planner</h1>
+            <p>AI-powered route planning for your bikepacking adventures</p>
+        </header>
+
+        <main>
+            <div class="plan-section">
+                <h2>Plan Your Route</h2>
+                <form id="planForm">
+                    <div class="form-group">
+                        <label for="startLocation">Start Location</label>
+                        <input type="text" id="startLocation" name="startLocation" 
+                               placeholder="e.g., Portland, Oregon" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endLocation">End Location</label>
+                        <input type="text" id="endLocation" name="endLocation" 
+                               placeholder="e.g., San Francisco, California" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dailyMiles">Daily Miles</label>
+                            <input type="number" id="dailyMiles" name="dailyMiles" 
+                                   value="50" min="10" max="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duration">Duration (days)</label>
+                            <input type="number" id="duration" name="duration" 
+                                   value="7" min="1" max="30" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Total Budget (USD, optional)</label>
+                        <input type="number" id="budget" name="budget" 
+                               placeholder="e.g., 500" min="0" step="0.01">
+                        <small>Total budget for all accommodations. We'll try to find options within your budget.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="terrain">Terrain Preference</label>
+                        <select id="terrain" name="terrain">
+                            <option value="mixed">Mixed</option>
+                            <option value="paved">Paved Roads</option>
+                            <option value="gravel">Gravel/Unpaved</option>
+                            <option value="mountain">Mountain Biking</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Accommodation Types</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="accommodation" value="campground" checked> Campgrounds</label>
+                            <label><input type="checkbox" name="accommodation" value="hotel" checked> Hotels</label>
+                            <label><input type="checkbox" name="accommodation" value="hostel"> Hostels</label>
+                            <label><input type="checkbox" name="accommodation" value="warmshowers"> Warmshowers</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="avoidHighways" name="avoidHighways">
+                            Avoid Highways
+                        </label>
+                        <label>
+                            <input type="checkbox" id="preferScenic" name="preferScenic">
+                            Prefer Scenic Routes
+                        </label>
+                    </div>
+
+                    <button type="submit" id="planBtn">
+                        <span class="btn-text">Generate Route Plan</span>
+                        <span class="btn-spinner" style="display: none;">⏳ Planning...</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="routePlan" class="route-plan" style="display: none;">
+                <h2>Your Route Plan</h2>
+                <div id="routeSummary" class="route-summary"></div>
+                <div id="routeDays" class="route-days"></div>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
+
