@@ -5,6 +5,8 @@
 *.so
 *.dylib
 bikepack-*
+server
+web
 
 # Test binary
 *.test
